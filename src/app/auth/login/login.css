@@ -1,0 +1,4 @@
+/* OPCIONAL - Solo si quieres el fondo fijo */
+.min-vh-100 {
+  background-attachment: fixed !important;
+}

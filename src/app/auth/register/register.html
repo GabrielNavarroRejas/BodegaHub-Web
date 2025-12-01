@@ -1,0 +1,159 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center"
+     style="background: url('../../assets/img/loginvino.jpg') center/cover no-repeat;">
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+        <div class="card shadow-lg border-0">
+          <!-- Header -->
+          <div class="card-header bg-white border-0 text-center pt-4">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success mb-3"
+                 style="width: 60px; height: 60px;">
+              <i class="bi bi-person-plus text-white fs-4"></i>
+            </div>
+            <h2 class="fw-bold text-success mb-2">Unirse a BodegaHub</h2>
+            <p class="text-muted mb-0">Crea tu cuenta en segundos</p>
+          </div>
+
+          <div class="card-body p-4">
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+              <!-- Nombre -->
+              <div class="mb-3">
+                <label class="form-label fw-medium text-dark">Nombre Completo</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="bi bi-person text-muted"></i>
+                  </span>
+                  <input
+                    type="text"
+                    class="form-control border-start-0"
+                    formControlName="nombre"
+                    placeholder="Juan Pérez">
+                </div>
+                <div *ngIf="nombre?.invalid && nombre?.touched" class="text-danger small mt-1">
+                  <div *ngIf="nombre?.errors?.['required']">El nombre es obligatorio</div>
+                  <div *ngIf="nombre?.errors?.['minlength']">Mínimo 2 caracteres</div>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="mb-3">
+                <label class="form-label fw-medium text-dark">Correo Electrónico</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="bi bi-envelope text-muted"></i>
+                  </span>
+                  <input
+                    type="email"
+                    class="form-control border-start-0"
+                    formControlName="email"
+                    placeholder="tu@email.com">
+                </div>
+                <div *ngIf="email?.invalid && email?.touched" class="text-danger small mt-1">
+                  <div *ngIf="email?.errors?.['required']">El email es obligatorio</div>
+                  <div *ngIf="email?.errors?.['email']">Email inválido</div>
+                </div>
+              </div>
+
+              <!-- Contraseña -->
+              <div class="mb-3">
+                <label class="form-label fw-medium text-dark">Contraseña</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="bi bi-lock text-muted"></i>
+                  </span>
+                  <input
+                    type="password"
+                    class="form-control border-start-0"
+                    formControlName="password"
+                    placeholder="Mínimo 6 caracteres">
+                </div>
+                <div *ngIf="password?.invalid && password?.touched" class="text-danger small mt-1">
+                  <div *ngIf="password?.errors?.['required']">La contraseña es obligatoria</div>
+                  <div *ngIf="password?.errors?.['minlength']">Mínimo 6 caracteres</div>
+                </div>
+              </div>
+
+              <!-- Confirmar Contraseña -->
+              <div class="mb-3">
+                <label class="form-label fw-medium text-dark">Confirmar Contraseña</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="bi bi-lock-fill text-muted"></i>
+                  </span>
+                  <input
+                    type="password"
+                    class="form-control border-start-0"
+                    formControlName="confirmPassword"
+                    placeholder="Repite tu contraseña">
+                </div>
+                <div *ngIf="confirmPassword?.invalid && confirmPassword?.touched" class="text-danger small mt-1">
+                  <div *ngIf="confirmPassword?.errors?.['required']">Confirma tu contraseña</div>
+                  <div *ngIf="confirmPassword?.errors?.['passwordMismatch']">Las contraseñas no coinciden</div>
+                </div>
+              </div>
+
+              <!-- Rol -->
+              <div class="mb-4">
+                <label class="form-label fw-medium text-dark">Tipo de Cuenta</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="bi bi-person-badge text-muted"></i>
+                  </span>
+                  <select class="form-control border-start-0" formControlName="rol">
+                    <option value="CLIENTE">Cliente - Comprar vinos</option>
+                    <option value="BODEGUERO">Bodeguero - Gestionar mi bodega</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Términos y condiciones -->
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" formControlName="acceptTerms" id="terminos">
+                <label class="form-check-label small text-muted" for="terminos">
+                  Acepto los <a href="#" class="text-success text-decoration-none">términos y condiciones</a>
+                  y la <a href="#" class="text-success text-decoration-none">política de privacidad</a>
+                </label>
+                <div *ngIf="acceptTerms?.invalid && acceptTerms?.touched" class="text-danger small mt-1">
+                  Debes aceptar los términos y condiciones
+                </div>
+              </div>
+
+              <!-- Mensajes de estado -->
+              <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show mb-3">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                {{ errorMessage }}
+                <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+              </div>
+
+              <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show mb-3">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                {{ successMessage }}
+              </div>
+
+              <!-- Botón de Registro -->
+              <button
+                type="submit"
+                class="btn btn-success w-100 py-3 fw-medium"
+                [disabled]="registerForm.invalid || loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                <i class="bi bi-person-plus me-2" *ngIf="!loading"></i>
+                {{ loading ? 'Creando cuenta...' : 'Crear Cuenta' }}
+              </button>
+
+            </form>
+
+            <!-- Link a Login -->
+            <div class="text-center mt-4">
+              <p class="text-muted mb-0">¿Ya tienes una cuenta?
+                <a routerLink="/login" class="text-success text-decoration-none fw-medium">Inicia sesión aquí</a>
+
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

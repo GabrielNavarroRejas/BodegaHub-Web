@@ -1,0 +1,398 @@
+/* ===== ESTILOS GENERALES ===== */
+.card-body p {
+  min-height: 60px;
+}
+
+.object-cover {
+  height: 320px;
+  object-fit: cover;
+}
+
+.xsmall {
+  font-size: .78rem;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  background: url("../../Assets/img/Fondo.jpg") no-repeat center center;
+  background-size: cover;
+  min-height: 75vh;
+  position: relative;
+  transform: scale(1.05);
+  transition: transform 0.5s ease-out;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto de hover para el Hero */
+.hero:hover {
+  transform: scale(1.1);
+}
+
+/* ===== BOTONES ===== */
+.btn-success {
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn-success:hover {
+  background-color: #28a745;
+  transform: scale(1.05);
+}
+
+/* ===== CARDS CON EFECTOS ===== */
+.bg-cover {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* IMÁGENES DE LAS CARDS EN CSS */
+.card-novedades {
+  background-image: url("../../Assets/img/Img1.jpg");
+}
+
+.card-mas-votados {
+  background-image: url("../../Assets/img/Img2.jpg");
+}
+
+.card-ofertas {
+  background-image: url("../../Assets/img/Img3.jpg");
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+/**/
+
+
+/* ===== BANNERS CON EFECTOS ESPECTACULARES ===== */
+.banner-1, .banner-2, .banner-3 {
+  background: url("../../Assets/img/banner1.jpg") no-repeat center center;
+  background-size: cover;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-2 {
+  background-image: url("../../Assets/img/banner2.jpg");
+}
+
+.banner-3 {
+  background-image: url("../../Assets/img/banner3.jpg");
+}
+
+/* ===== EFECTO ZOOM SUAVE AL CARGAR ===== */
+.banner-1, .banner-2, .banner-3 {
+  animation: bannerZoomIn 8s ease-out forwards;
+}
+
+@keyframes bannerZoomIn {
+  0% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===== EFECTO PARALLAX AL HACER HOVER ===== */
+.banner-1:hover, .banner-2:hover, .banner-3:hover {
+  transform: scale(1.05);
+  transition: transform 0.8s ease-out;
+}
+
+/* ===== EFECTO KEN BURNS (ZOOM MOVIMIENTO SUAVE) ===== */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translateX(0) translateY(0);
+  }
+  50% {
+    transform: scale(1.05) translateX(-10px) translateY(-5px);
+  }
+  100% {
+    transform: scale(1) translateX(0) translateY(0);
+  }
+}
+
+.banner-1 {
+  animation: kenBurns 20s infinite ease-in-out;
+}
+
+.banner-2 {
+  animation: kenBurns 25s infinite ease-in-out;
+  animation-delay: -5s;
+}
+
+.banner-3 {
+  animation: kenBurns 30s infinite ease-in-out;
+  animation-delay: -10s;
+}
+
+/* ===== EFECTO DE PARTÍCULAS FLOTANTES ===== */
+.banner-1::before, .banner-2::before, .banner-3::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 2px, transparent 2px),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 1px, transparent 1px),
+    radial-gradient(circle at 40% 40%, rgba(255,255,255,0.05) 3px, transparent 3px);
+  background-size: 50px 50px, 30px 30px, 70px 70px;
+  animation: floatParticles 15s infinite linear;
+  pointer-events: none;
+}
+
+/* ===== BANNER 1 - IMAGEN MÁS GRANDE/ZOOM ===== */
+.banner-1 {
+  background: url("../../Assets/img/banner1.jpg") no-repeat center center;
+  background-size: 70% auto; /* ← Imagen más grande */
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== BANNER 2 - IMAGEN NORMAL ===== */
+.banner-2 {
+  background-image: url("../../Assets/img/banner2.jpg");
+  background-size: cover; /* ← Tamaño normal */
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== BANNER 3 - IMAGEN MÁS PEQUEÑA ===== */
+.banner-3 {
+  background-image: url("../../Assets/img/banner3.jpg");
+  background-size: 70% auto; /* ← Imagen más pequeña */
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes floatParticles {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  100% {
+    transform: translateY(-50px) translateX(20px);
+  }
+}
+
+/* ===== EFECTO DE LUZ MOVIÉNDOSE ===== */
+.banner-1::after, .banner-2::after, .banner-3::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255,255,255,0.1) 50%,
+    transparent 70%
+  );
+  animation: lightSweep 8s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: rotate(0deg) translateX(-100%);
+  }
+  100% {
+    transform: rotate(360deg) translateX(-100%);
+  }
+}
+
+/* ===== EFECTO DE TRANSICIÓN ENTRE BANNERS ===== */
+.carousel-item {
+  transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+}
+
+.carousel-item.active .banner-1,
+.carousel-item.active .banner-2,
+.carousel-item.active .banner-3 {
+  animation: bannerReveal 1.5s ease-out;
+}
+
+@keyframes bannerReveal {
+  0% {
+    filter: brightness(0.5) blur(10px);
+    transform: scale(1.1);
+  }
+  100% {
+    filter: brightness(1) blur(0);
+    transform: scale(1);
+  }
+}
+
+/* ===== EFECTO DE VIGNETTE DINÁMICO ===== */
+.banner-1, .banner-2, .banner-3 {
+  position: relative;
+}
+
+.banner-1::before, .banner-2::before, .banner-3::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(0,0,0,0.3) 100%
+  );
+  pointer-events: none;
+}
+
+/* ===== EFECTO DE RESPIRACIÓN SUAVE ===== */
+@keyframes gentleBreath {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.banner-1, .banner-2, .banner-3 {
+  animation:
+    kenBurns 25s infinite ease-in-out,
+    gentleBreath 6s infinite ease-in-out;
+}
+
+/* ===== EFECTO DE COLOR GRADIENTE ANIMADO ===== */
+.banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    rgba(106, 17, 203, 0.3) 0%,
+    rgba(37, 117, 252, 0.3) 100%
+  );
+  mix-blend-mode: overlay;
+  animation: gradientShift 10s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0% {
+    background: linear-gradient(
+      45deg,
+      rgba(106, 17, 203, 0.3) 0%,
+      rgba(37, 117, 252, 0.3) 100%
+    );
+  }
+  100% {
+    background: linear-gradient(
+      135deg,
+      rgba(252, 74, 26, 0.3) 0%,
+      rgba(247, 183, 51, 0.3) 100%
+    );
+  }
+}
+
+/* ===== EFECTO DE DESENFOQUE SELECTIVO ===== */
+.banner-1:hover::before, .banner-2:hover::before, .banner-3:hover::before {
+  backdrop-filter: blur(2px);
+  transition: backdrop-filter 0.3s ease;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .banner-1, .banner-2, .banner-3 {
+    height: 400px;
+    animation-duration: 15s; /* Más lento en móviles */
+  }
+
+  /* Menos partículas en móviles para mejor rendimiento */
+  .banner-1::before, .banner-2::before, .banner-3::before {
+    background: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .banner-1, .banner-2, .banner-3 {
+    height: 300px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* ===== TESTIMONIOS ===== */
+.card-body p {
+  min-height: 60px;
+  font-size: 1rem;
+  font-style: italic;
+  color: #555;
+}
+
+/* Estrellas de rating */
+.text-warning i {
+  font-size: 1.25rem;
+  margin-right: 2px;
+}
+
+/* Avatar centrado y tamaño adecuado */
+.card-body img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 60vh;
+    transform: none;
+  }
+
+  .hero:hover {
+    transform: none;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero .lead {
+    font-size: 1rem;
+  }
+}

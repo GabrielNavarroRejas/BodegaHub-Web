@@ -1,0 +1,425 @@
+<div class="bodegas-page">
+  <!-- Banner Superior Hero Mejorado -->
+  <section class="banner-section bg-dark position-relative overflow-hidden">
+    <div class="container-fluid px-0">
+      <div class="row g-0">
+        <div class="col-12">
+          <div class="banner-overlay position-absolute w-100 h-100"></div>
+          <div class="position-relative min-vh-100 d-flex align-items-center justify-content-center text-white text-center">
+            <div class="container">
+              <div class="row justify-content-center fade-in-up">
+                <div class="col-lg-8 col-md-10">
+                  <!-- Badge animado -->
+                  <div class="mb-4 animate__animated animate__fadeInDown">
+                    <span class="badge bg-primary bg-opacity-20 text-white fs-6 px-4 py-2 border border-white border-opacity-25">
+                      <i class="fas fa-crown me-2"></i>
+                      PLATAFORMA PREMIUM
+                    </span>
+                  </div>
+
+                  <h1 class="display-2 fw-bold mb-4 animate__animated animate__fadeInUp">
+                    Descubre Nuestras
+                    <span class="text-warning">Bodegas Asociadas</span>
+                  </h1>
+
+                  <p class="lead fs-4 mb-5 animate__animated animate__fadeInUp animate__delay-1s">
+                    Conectamos las mejores bodegas del Perú con amantes del vino<br>
+                    a través de nuestra plataforma integral y exclusiva.
+                  </p>
+
+                  <div class="d-grid gap-3 d-md-flex justify-content-md-center animate__animated animate__fadeInUp animate__delay-2s">
+                    <button class="btn btn-outline-light btn-lg px-5 py-3 fw-semibold border-2 hover-glow"
+                            routerLink="/catalogo">
+                      <i class="fas fa-shopping-cart me-2"></i>
+                      EXPLORAR CATÁLOGO
+                    </button>
+                    <button class="btn btn-primary btn-lg px-5 py-3 fw-semibold pulse-animation"
+                            (click)="scrollToBodegas()">
+                      <i class="fas fa-warehouse me-2"></i>
+                      VER BODEGAS
+                    </button>
+                  </div>
+
+                  <!-- Scroll indicator -->
+                  <div class="scroll-indicator mt-5 animate__animated animate__fadeInUp animate__delay-3s">
+                    <div class="mouse">
+                      <div class="wheel"></div>
+                    </div>
+                    <div class="arrow"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Separador Decorativo Animado -->
+  <div class="section-separator bg-gradient"></div>
+
+  <!-- Sección de Información Mejorada -->
+  <section class="info-section py-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center g-5 stagger-animation">
+        <div class="col-lg-6">
+          <div class="pe-lg-5">
+            <span class="badge bg-primary mb-3 fs-6 px-3 py-2 shadow-sm">
+              <i class="fas fa-rocket me-2"></i>
+              PLATAFORMA BODEGAHUB
+            </span>
+            <h2 class="display-5 fw-bold text-dark mb-4">
+              Conectando
+              <span class="text-primary">Bodegas</span>
+              con el
+              <span class="text-warning">Mundo</span>
+            </h2>
+
+            <p class="fs-5 text-muted mb-4 lh-lg">
+              BodegaHub es la plataforma líder que une a productores vitivinícolas
+              con entusiastas del vino. Desde pequeñas bodegas familiares hasta
+              grandes productores, todas encuentran su espacio en nuestra comunidad exclusiva.
+            </p>
+
+            <!-- Lista de características -->
+            <div class="features-list mb-4">
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                <span class="fs-6">Verificación exhaustiva de cada bodega</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                <span class="fs-6">Plataforma 100% segura y confiable</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                <span class="fs-6">Soporte personalizado 24/7</span>
+              </div>
+            </div>
+
+            <!-- Estadísticas animadas -->
+            <div class="stats-container row g-4 text-center">
+              <div class="col-6 col-md-3">
+                <div class="stat-item">
+                  <h3 class="text-primary fw-bold">{{ totalBodegas }}</h3>
+                  <p class="text-muted mb-0">Bodegas Registradas</p>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="stat-item">
+                  <h3 class="text-primary fw-bold">24/7</h3>
+                  <p class="text-muted mb-0">Disponible</p>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="stat-item">
+                  <h3 class="text-primary fw-bold">100%</h3>
+                  <p class="text-muted mb-0">Verificadas</p>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="stat-item">
+                  <h3 class="text-primary fw-bold">★ 4.9</h3>
+                  <p class="text-muted mb-0">Rating</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <!-- Imagen con efectos -->
+            <div class="image-container rounded-4 overflow-hidden shadow-lg">
+              <img src="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80"
+                   alt="Viñedos peruanos"
+                   class="img-fluid hover-zoom">
+              <div class="image-overlay"></div>
+            </div>
+
+            <!-- Badges flotantes -->
+            <div class="position-absolute top-0 start-0 m-4">
+              <span class="badge bg-dark bg-opacity-75 fs-6 px-3 py-2 shadow">
+                <i class="fas fa-shield-alt me-2"></i>
+                Plataforma Segura
+              </span>
+            </div>
+            <div class="position-absolute bottom-0 end-0 m-4">
+              <span class="badge bg-success bg-opacity-90 fs-6 px-3 py-2 shadow">
+                <i class="fas fa-award me-2"></i>
+                Certificado de Calidad
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Bodegas desde Base de Datos - Mejorada -->
+  <section class="bodegas-reales-section py-5 bg-white" id="bodegas-reales">
+    <div class="container">
+      <div class="text-center mb-5 fade-in-up">
+        <span class="badge bg-primary mb-3 fs-6 px-3 py-2 shadow-sm">
+          <i class="fas fa-warehouse me-2"></i>
+          BODEGAS REGISTRADAS
+        </span>
+        <h2 class="display-4 fw-bold text-dark mb-3">
+          Nuestras
+          <span class="text-primary">Bodegas</span>
+          Asociadas
+        </h2>
+        <p class="lead text-muted mx-auto" style="max-width: 600px;">
+          Explora nuestra red de bodegas verificadas, cada una con su identidad única
+          y compromiso con la calidad excepcional.
+        </p>
+
+        <!-- Barra de búsqueda mejorada -->
+        <div class="row justify-content-center mb-4 fade-in-up">
+          <div class="col-md-8 col-lg-6">
+            <div class="search-container position-relative">
+              <div class="input-group shadow-lg">
+                <span class="input-group-text bg-white border-0">
+                  <i class="fas fa-search text-muted"></i>
+                </span>
+                <input type="text"
+                       class="form-control form-control-lg border-0"
+                       placeholder="Buscar bodega por nombre, ubicación o tipo..."
+                       #searchInput
+                       (keyup)="buscarBodegas(searchInput.value)"
+                       (keyup.enter)="buscarBodegas(searchInput.value)">
+                <button *ngIf="searchInput.value"
+                        class="btn btn-outline-secondary border-0"
+                        type="button"
+                        (click)="clearSearch(searchInput)">
+                  <i class="fas fa-times"></i>
+                </button>
+                <button class="btn btn-primary px-4"
+                        type="button"
+                        (click)="buscarBodegas(searchInput.value)">
+                  <i class="fas fa-search me-2"></i>
+                  Buscar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contador de resultados -->
+        <div *ngIf="!loading && filteredBodegas.length > 0" class="row justify-content-center mb-4 fade-in-up">
+          <div class="col-auto">
+            <div class="results-count bg-light rounded-pill px-4 py-2">
+              <span class="text-muted">
+                <strong class="text-primary">{{ filteredBodegas.length }}</strong>
+                bodegas encontradas
+                <span *ngIf="searchTerm" class="text-dark">
+                  para "<strong>{{ searchTerm }}</strong>"
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado de carga mejorado -->
+      <div *ngIf="loading" class="text-center py-5 fade-in-up">
+        <div class="loading-spinner mb-4">
+          <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+            <span class="visually-hidden">Cargando bodegas...</span>
+          </div>
+        </div>
+        <h4 class="text-primary mb-3">Cargando nuestras bodegas asociadas</h4>
+        <p class="text-muted">Estamos reuniendo la información más actualizada para ti...</p>
+        <div class="progress mt-3" style="height: 6px; max-width: 300px; margin: 0 auto;">
+          <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- Mensaje de error mejorado -->
+      <div *ngIf="error && !loading" class="alert alert-danger alert-dismissible fade show mx-auto text-center"
+           style="max-width: 600px;" role="alert">
+        <div class="alert-icon mb-3">
+          <i class="fas fa-exclamation-triangle fa-2x"></i>
+        </div>
+        <h5 class="alert-heading mb-2">¡Ups! Algo salió mal</h5>
+        <p class="mb-3">{{ error }}</p>
+        <div class="d-flex gap-2 justify-content-center">
+          <button class="btn btn-outline-danger btn-sm" (click)="loadBodegas()">
+            <i class="fas fa-redo me-1"></i> Reintentar
+          </button>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      </div>
+
+      <!-- Grid de bodegas mejorado -->
+      <div *ngIf="!loading && paginatedBodegas.length > 0" class="row g-4 stagger-animation">
+        <div *ngFor="let bodega of paginatedBodegas" class="col-xl-4 col-lg-6 col-md-6">
+          <div class="card h-100 border-0 shadow-sm hover-card fade-in-up">
+            <div class="position-relative overflow-hidden card-image-container">
+              <img [src]="bodega.imagenLogo || 'assets/images/bodega-default.jpg'"
+                   [alt]="bodega.nombre"
+                   class="card-img-top bodega-image"
+                   (error)="bodega.imagenLogo = 'assets/images/bodega-default.jpg'">
+
+              <!-- Overlay de imagen -->
+              <div class="image-overlay-card"></div>
+
+              <!-- Badges superpuestos -->
+              <div class="position-absolute top-0 end-0 m-3">
+                <span class="badge bg-success fs-7 shadow">
+                  <i class="fas fa-check-circle me-1"></i>
+                  Verificada
+                </span>
+              </div>
+              <div *ngIf="bodega.fechaRegistro" class="position-absolute bottom-0 start-0 m-3">
+                <span class="badge bg-dark bg-opacity-75 fs-7">
+                  <i class="fas fa-calendar me-1"></i>
+                  {{ formatFecha(bodega.fechaRegistro) }}
+                </span>
+              </div>
+            </div>
+
+            <div class="card-body d-flex flex-column p-4">
+              <!-- Header de la card -->
+              <div class="card-header mb-3">
+                <h5 class="card-title fw-bold text-dark mb-2">{{ bodega.nombre }}</h5>
+                <div class="rating mb-2">
+                  <span class="text-warning">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                  </span>
+                  <small class="text-muted ms-1">(4.8)</small>
+                </div>
+              </div>
+
+              <!-- Descripción -->
+              <p class="card-text text-muted flex-grow-1 mb-4">
+                {{ bodega.descripcion || 'Bodega registrada en nuestra plataforma con compromiso de calidad y tradición vinícola peruana.' }}
+              </p>
+
+              <!-- Información de contacto -->
+              <div class="bodega-info mb-4">
+                <div class="d-flex align-items-center mb-2" *ngIf="bodega.propietario">
+                  <div class="icon-wrapper me-2">
+                    <i class="fas fa-user text-primary"></i>
+                  </div>
+                  <small class="text-muted">{{ bodega.propietario }}</small>
+                </div>
+                <div class="d-flex align-items-center mb-2" *ngIf="bodega.direccion">
+                  <div class="icon-wrapper me-2">
+                    <i class="fas fa-map-marker-alt text-danger"></i>
+                  </div>
+                  <small class="text-muted">{{ bodega.direccion }}</small>
+                </div>
+                <div class="d-flex align-items-center mb-2" *ngIf="bodega.telefono">
+                  <div class="icon-wrapper me-2">
+                    <i class="fas fa-phone text-success"></i>
+                  </div>
+                  <small class="text-muted">{{ bodega.telefono }}</small>
+                </div>
+                <div class="d-flex align-items-center" *ngIf="bodega.correo">
+                  <div class="icon-wrapper me-2">
+                    <i class="fas fa-envelope text-warning"></i>
+                  </div>
+                  <small class="text-muted text-truncate">{{ bodega.correo }}</small>
+                </div>
+              </div>
+
+              <!-- Botones de acción -->
+              <div class="card-actions d-grid gap-2 d-md-flex justify-content-md-end mt-auto">
+                <a *ngIf="bodega.ubicacionMaps"
+                   [href]="bodega.ubicacionMaps"
+                   target="_blank"
+                   class="btn btn-outline-primary btn-sm me-2">
+                  <i class="fas fa-map-marked-alt me-1"></i>
+                  Ubicación
+                </a>
+                <button class="btn btn-primary btn-sm" [routerLink]="['/bodega', bodega.idBodega]">
+                  <i class="fas fa-eye me-1"></i>
+                  Ver Detalles
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paginación mejorada -->
+      <div *ngIf="!loading && filteredBodegas.length > 0 && totalPages > 1" class="row mt-5 fade-in-up">
+        <div class="col-12">
+          <nav aria-label="Paginación de bodegas">
+            <ul class="pagination justify-content-center">
+              <li class="page-item" [class.disabled]="currentPage === 0">
+                <a class="page-link" href="javascript:void(0)" (click)="prevPage()">
+                  <i class="fas fa-chevron-left me-2"></i>
+                  Anterior
+                </a>
+              </li>
+
+              <!-- Números de página -->
+              <li class="page-item disabled d-none d-md-block">
+                <span class="page-link text-dark fw-bold">
+                  Página {{ currentPage + 1 }} de {{ totalPages }}
+                </span>
+              </li>
+
+              <li class="page-item" [class.disabled]="currentPage === totalPages - 1">
+                <a class="page-link" href="javascript:void(0)" (click)="nextPage()">
+                  Siguiente
+                  <i class="fas fa-chevron-right ms-2"></i>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Mensaje cuando no hay bodegas mejorado -->
+      <div *ngIf="!loading && filteredBodegas.length === 0 && !error" class="text-center py-5 fade-in-up">
+        <div class="empty-state">
+          <div class="empty-icon mb-4">
+            <i class="fas fa-warehouse fa-4x text-muted opacity-50"></i>
+          </div>
+          <h4 class="text-muted mb-3">No se encontraron bodegas</h4>
+          <p class="text-muted mb-4" *ngIf="searchTerm">
+            No hay resultados para "<strong>{{ searchTerm }}</strong>".
+            Intenta con otros términos de búsqueda.
+          </p>
+          <p class="text-muted mb-4" *ngIf="!searchTerm">
+            Aún no hay bodegas registradas en la plataforma.
+          </p>
+          <button class="btn btn-primary btn-lg" routerLink="/registro-bodega">
+            <i class="fas fa-plus me-2"></i>
+            Registrar Primera Bodega
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section Mejorada -->
+  <section class="cta-section py-5 text-white">
+    <div class="container">
+      <div class="row align-items-center text-center text-lg-start fade-in-up">
+        <div class="col-lg-8">
+          <h3 class="display-6 fw-bold mb-3">¿Tienes una bodega?</h3>
+          <p class="lead mb-0 opacity-90">
+            Únete a nuestra plataforma premium y expande el alcance de tus productos
+            a nivel nacional e internacional.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+          <button class="btn btn-light btn-lg px-4 py-2 fw-semibold glow-on-hover"
+                  routerLink="/registro-bodega">
+            <i class="fas fa-store me-2"></i>
+            Registrar Bodega
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

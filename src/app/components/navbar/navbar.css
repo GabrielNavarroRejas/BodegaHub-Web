@@ -1,0 +1,92 @@
+/* Estilos para el navbar mejorado */
+.navbar {
+  backdrop-filter: blur(10px);
+}
+
+.nav-link {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  background-color: rgba(44, 85, 48, 0.1);
+  border-color: rgba(44, 85, 48, 0.2);
+}
+
+.active-link {
+  background-color: #2c5530 !important;
+  color: white !important;
+  border-color: #2c5530 !important;
+}
+
+.brand-text {
+  letter-spacing: 0.5px;
+}
+
+/* Mejora los botones */
+.btn-sm {
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.btn-sm:hover {
+  transform: translateY(-1px);
+}
+
+/* Input de búsqueda mejorado */
+.input-group-sm .form-control {
+  border-radius: 0 6px 6px 0;
+}
+
+.input-group-sm .input-group-text {
+  border-radius: 6px 0 0 6px;
+}
+
+/* Efectos hover divertidos para el usuario */
+.user-hover:hover {
+  background: linear-gradient(135deg, #e3f2fd, #f3e5f5) !important;
+  border-color: #2c5530 !important;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 5px 15px rgba(44, 85, 48, 0.3) !important;
+}
+
+.user-hover:hover .bi-person-check {
+  transform: scale(1.2) rotate(5deg);
+  transition: transform 0.3s ease;
+}
+
+.user-hover:hover span {
+  color: #2c5530 !important;
+  font-weight: 600 !important;
+}
+
+/* Efecto shine al pasar el mouse */
+.hover-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.user-hover:hover .hover-shine {
+  left: 100%;
+}
+
+/* Efecto de pulso sutil al hacer hover */
+@keyframes subtle-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.user-hover:hover {
+  animation: subtle-pulse 0.6s ease;
+}

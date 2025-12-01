@@ -1,0 +1,384 @@
+/* ===== ESTILOS PERFECCIONADOS PARA BODEGAS ===== */
+.bodegas-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+/* ===== BANNER HERO MEJORADO ===== */
+.banner-section {
+  background: url('../../Assets/img/bodegas-hero.jpg') no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg,
+    rgba(139, 0, 0, 0.4) 0%,
+    rgba(44, 24, 16, 0.6) 50%,
+    rgba(0, 0, 0, 0.3) 100%);
+  animation: gradientShift 8s ease-in-out infinite alternate;
+}
+
+@keyframes gradientShift {
+  0% {
+    background: linear-gradient(135deg,
+      rgba(139, 0, 0, 0.4) 0%,
+      rgba(44, 24, 16, 0.6) 50%,
+      rgba(0, 0, 0, 0.3) 100%);
+  }
+  100% {
+    background: linear-gradient(135deg,
+      rgba(44, 24, 16, 0.6) 0%,
+      rgba(139, 0, 0, 0.4) 50%,
+      rgba(68, 36, 25, 0.3) 100%);
+  }
+}
+
+.banner-overlay {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+/* ===== SEPARADOR ANIMADO ===== */
+.section-separator {
+  height: 100px;
+  background: linear-gradient(135deg, #8B0000 0%, #2c1810 30%, #5a2c1a 70%, #f8f9fa 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-separator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,0.2) 50%,
+    transparent 100%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ===== CARDS PERFECCIONADAS ===== */
+.hover-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid #e9ecef;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  position: relative;
+}
+
+.hover-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(139, 0, 0, 0.03) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hover-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(139, 0, 0, 0.15),
+              0 8px 25px rgba(0, 0, 0, 0.1) !important;
+  border-color: #8B0000;
+}
+
+.hover-card:hover::before {
+  opacity: 1;
+}
+
+/* ===== IMÁGENES CON EFECTOS ===== */
+.bodega-image {
+  height: 220px;
+  object-fit: cover;
+  transition: all 0.5s ease;
+  filter: brightness(0.95);
+}
+
+.hover-card:hover .bodega-image {
+  transform: scale(1.08);
+  filter: brightness(1.05);
+}
+
+/* ===== BADGES MEJORADOS ===== */
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== BOTONES PERFECCIONADOS ===== */
+.btn-outline-light {
+  transition: all 0.3s ease;
+  border-width: 2px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.btn-outline-light:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8B0000 0%, #A52A2A 100%);
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,0.2) 50%,
+    transparent 100%);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(139, 0, 0, 0.4);
+  background: linear-gradient(135deg, #A52A2A 0%, #8B0000 100%);
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+/* ===== ESTADÍSTICAS ANIMADAS ===== */
+.stat-item {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: rgba(139, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.stat-item:hover {
+  background: rgba(139, 0, 0, 0.1);
+  border-color: rgba(139, 0, 0, 0.2);
+  transform: translateY(-5px);
+}
+
+.stat-item h3 {
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, #8B0000, #A52A2A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== BARRA DE BÚSQUEDA MEJORADA ===== */
+.input-group {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.input-group:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(139, 0, 0, 0.15);
+}
+
+.form-control {
+  border: none;
+  padding: 1rem 1.5rem;
+  font-size: 1.1rem;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: #8B0000;
+}
+
+/* ===== PAGINACIÓN MEJORADA ===== */
+.pagination .page-link {
+  border: none;
+  margin: 0 4px;
+  border-radius: 10px;
+  color: #8B0000;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+  background: linear-gradient(135deg, #8B0000, #A52A2A);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #6c757d;
+  background: #f8f9fa;
+}
+
+/* ===== SECCIÓN CTA MEJORADA ===== */
+.cta-section {
+  background: linear-gradient(135deg, #8B0000 0%, #2c1810 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: float 20s infinite linear;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-50px, -50px) rotate(360deg); }
+}
+
+/* ===== LOADING SPINNER MEJORADO ===== */
+.spinner-border {
+  border-width: 3px;
+  animation: spinner-grow 1s linear infinite;
+}
+
+@keyframes spinner-grow {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+}
+
+/* ===== ESTADO VACÍO MEJORADO ===== */
+.empty-state {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 20px;
+  border: 2px dashed #dee2e6;
+  transition: all 0.3s ease;
+}
+
+.empty-state:hover {
+  border-color: #8B0000;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+/* ===== RESPONSIVE PERFECCIONADO ===== */
+@media (max-width: 768px) {
+  .banner-section {
+    background-attachment: scroll;
+    min-height: 80vh;
+  }
+
+  .display-2 { font-size: 2.2rem; }
+  .display-4 { font-size: 1.8rem; }
+  .display-5 { font-size: 1.6rem; }
+  .display-6 { font-size: 1.4rem; }
+
+  .hover-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .section-separator {
+    height: 60px;
+  }
+
+  .stat-item {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .stat-item h3 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .banner-section {
+    min-height: 70vh;
+  }
+
+  .display-2 { font-size: 1.8rem; }
+  .display-4 { font-size: 1.5rem; }
+
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .bodega-image {
+    height: 180px;
+  }
+}
+
+/* ===== ANIMACIONES DE ENTRADA ===== */
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-animation > * {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
